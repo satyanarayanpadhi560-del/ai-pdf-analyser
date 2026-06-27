@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI PDF Analyzer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>📄 AI PDF Analyzer</h1>
+  <p>NLP & Machine Learning based PDF Analysis Tool</p>
+  <div id="userBar" class="hidden">
+    <span id="userGreeting"></span>
+    <button id="logoutBtn">Logout</button>
+  </div>
+</header>
+
+<main>
+
+  <section id="authSection" class="card">
+    <div class="auth-tabs">
+      <button id="loginTabBtn" class="tab-active">Login</button>
+      <button id="registerTabBtn">Register</button>
+    </div>
+
+    <div id="loginForm">
+      <input type="text" id="loginUsername" placeholder="Username or Email">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <button id="loginBtn">Login</button>
+      <div id="loginError" class="form-error"></div>
+    </div>
+
+    <div id="registerForm" class="hidden">
+      <input type="text" id="regUsername" placeholder="Username">
+      <input type="email" id="regEmail" placeholder="Email">
+      <input type="password" id="regPassword" placeholder="Password (min 6 chars)">
+      <button id="registerBtn">Register</button>
+      <div id="registerError" class="form-error"></div>
+    </div>
+  </section>
+
+  <div id="appSection" class="hidden">
+    <section class="upload-section">
+      <div class="upload-box" id="dropZone">
+        <p>Drag & Drop PDF here or click to browse</p>
+        <input type="file" id="fileInput" accept=".pdf" hidden>
+        <button id="browseBtn">Choose File</button>
+      </div>
+      <div id="uploadStatus"></div>
+    </section>
+
+    <section id="resultsSection" class="hidden">
+      <div class="card">
+        <h2>📊 PDF Statistics</h2>
+        <div id="statsBox" class="stats-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>📝 Summary</h2>
+        <p id="summaryBox"></p>
+        <button id="downloadBtn">⬇ Download PDF Report</button>
+      </div>
+
+      <div class="card">
+        <h2>🔑 Keywords</h2>
+        <div id="keywordsBox" class="keyword-tags"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔍 Search Inside PDF</h2>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Enter search term...">
+          <button id="searchBtn">Search</button>
+        </div>
+        <div id="searchResults"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🕘 Analysis History</h2>
+      <button id="loadHistoryBtn">Load History</button>
+      <table id="historyTable">
+        <thead>
+          <tr><th>ID</th><th>Filename</th><th>Words</th><th>Pages</th><th>Date</th><th>Action</th></tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <p>Developed with love by satya </p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
